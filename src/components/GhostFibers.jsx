@@ -936,9 +936,15 @@ const GhostFibers = ({
       gl.bindVertexArray(null);
     };
 
+    let lastDraw = 0;
     const frame = now => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
+      if (now - lastDraw < 1000 / 30) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastDraw = now;
       const s = settingsRef.current;
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);

@@ -578,8 +578,14 @@ const WarpText = ({
       renderOnce();
     };
 
+    let lastDraw = 0;
     const loop = now => {
       if (disposed || contextLost) return;
+      if (now - lastDraw < 1000 / 30) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+      lastDraw = now;
 
       const elapsed = (now - startTime) * 0.001;
       const delta = lastFrame ? Math.min(now - lastFrame, 50) : 16;

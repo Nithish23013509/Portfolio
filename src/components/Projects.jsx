@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
 import ProjectModal from './ProjectModal';
@@ -10,6 +10,19 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [hoveredProject, setHoveredProject] = useState(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const pointerFrame = useRef(null);
+  const latestPointer = useRef({ x: 0, y: 0 });
+
+  useEffect(() => () => cancelAnimationFrame(pointerFrame.current), []);
+
+  const updatePointer = (event) => {
+    latestPointer.current = { x: event.clientX, y: event.clientY };
+    if (pointerFrame.current) return;
+    pointerFrame.current = requestAnimationFrame(() => {
+      setPointer(latestPointer.current);
+      pointerFrame.current = null;
+    });
+  };
 
   const toggleProject = (projectId) => {
     setActiveId((currentId) => (currentId === projectId ? null : projectId));
@@ -17,11 +30,11 @@ export default function Projects() {
 
   const handleProjectEnter = (project, event) => {
     setHoveredProject(project);
-    setPointer({ x: event.clientX, y: event.clientY });
+    updatePointer(event);
   };
 
   const handleProjectMove = (event) => {
-    setPointer({ x: event.clientX, y: event.clientY });
+    updatePointer(event);
   };
 
   return (

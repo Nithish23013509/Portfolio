@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import ProfileCard from './ProfileCard';
 import WarpText from './WarpText';
@@ -13,6 +14,14 @@ const floatingBadges = [
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 1080px), (prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 1080px), (prefers-reduced-motion: reduce)');
+    const update = () => setCompact(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   const scrollToProjects = (event) => {
     event.preventDefault();
@@ -35,7 +44,7 @@ export default function Hero() {
     <section id="home" className="hero-section home-section">
       <span id="hero" style={{ position: 'absolute', top: 0, pointerEvents: 'none' }} aria-hidden="true" />
       <div className="hero-ghost-fibers-wrapper" aria-hidden="true">
-        <GhostFibers
+        {!compact && <GhostFibers
           glowColor="#dc2626"
           secondaryColor="#38b29c"
           lineColor="#f38ba8"
@@ -66,7 +75,8 @@ export default function Hero() {
           particles={0.12}
           brightness={0.72}
           vignette={0.42}
-        />
+          dpr={1.25}
+        />}
       </div>
       <div className="hero-container">
         {/* Left Column: Introduction & Copy */}
@@ -85,7 +95,7 @@ export default function Hero() {
           {/* Dominant Name with WarpText & Dual-Tone Headline (Built Differently aesthetic) */}
           <h1 className="hero-title">
             <span className="hero-name-line">
-              <WarpText
+              {compact ? <span className="hero-static-name">Nithish S</span> : <WarpText
                 text="Nithish S"
                 color="#ffffff"
                 warpStrength={0.05}
@@ -106,7 +116,7 @@ export default function Hero() {
                 letterSpacing="-0.03em"
                 lineHeight={1.05}
                 className="hero-warp-name"
-              />
+              />}
             </span>
             <span className="hero-role-line">
               <span className="role-word-crimson">Full Stack</span>{' '}

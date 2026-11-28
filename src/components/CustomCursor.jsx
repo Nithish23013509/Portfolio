@@ -75,7 +75,11 @@ export default function CustomCursor({
         ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
       }
 
-      rafId = requestAnimationFrame(render);
+      if (isVisible && (Math.abs(mouseX - ringX) > 0.5 || Math.abs(mouseY - ringY) > 0.5)) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = null;
+      }
     };
 
     const onPointerMove = (e) => {
@@ -98,6 +102,7 @@ export default function CustomCursor({
       }
 
       updateClasses();
+      if (rafId === null) rafId = requestAnimationFrame(render);
     };
 
     const onPointerDown = (e) => {
@@ -136,7 +141,7 @@ export default function CustomCursor({
 
     // Initial classes state
     updateClasses();
-    rafId = requestAnimationFrame(render);
+    // The first pointer movement starts the drawing loop.
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
