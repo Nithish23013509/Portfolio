@@ -74,7 +74,7 @@
 
 @media (max-width: 960px) {
   .nav-header {
-    padding: 0 1.25rem;
+    padding: 0 var(--section-padding-x);
   }
 
   .nav-capsule-wrap {

@@ -1,13 +1,13 @@
 .site-footer {
   border-top: 1px solid var(--border);
   background: rgba(8, 10, 12, 0.95);
-  padding: 3rem clamp(1.25rem, 5vw, 5rem);
+  padding: 3rem var(--section-padding-x);
   position: relative;
   z-index: 2;
 }
 
 .footer-inner {
-  width: min(1200px, 100%);
+  width: min(var(--container-width), 100%);
   margin: 0 auto;
   display: flex;
   align-items: center;

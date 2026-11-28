@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './CustomCursor.css';
 
 export default function CustomCursor({
@@ -33,11 +34,10 @@ export default function CustomCursor({
     const dot = dotRef.current;
     const ring = ringRef.current;
 
-    document.body.classList.add('has-custom-cursor');
-
     const updateClasses = () => {
       if (!dot || !ring) return;
 
+      document.body.classList.toggle('has-custom-cursor', isVisible);
       if (isVisible) {
         dot.classList.remove('cursor-hidden');
         ring.classList.remove('cursor-hidden');
@@ -152,10 +152,12 @@ export default function CustomCursor({
 
   if (!isEnabled) return null;
 
-  return (
+  // Share the document stacking context with the case study and image preview.
+  return createPortal(
     <div className="custom-cursor-container" aria-hidden="true">
       <div ref={ringRef} className="cursor-ring cursor-hidden" />
       <div ref={dotRef} className="cursor-dot cursor-hidden" />
-    </div>
+    </div>,
+    document.body
   );
 }

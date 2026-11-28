@@ -2,14 +2,13 @@
   position: relative;
   scroll-margin-top: 100px;
   background: transparent;
-  padding: var(--section-padding-y) var(--section-padding-x);
 }
 
 .education-header {
   width: min(var(--container-width), 100%);
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  margin-bottom: var(--section-header-gap);
   position: relative;
   z-index: 2;
 }

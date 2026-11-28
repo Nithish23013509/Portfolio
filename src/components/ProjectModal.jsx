@@ -94,15 +94,18 @@ export default function ProjectModal({ project, onClose }) {
         <div className="modal-scroll-body">
           {/* Section A: Project Hero Banner */}
           <div className="modal-hero-section">
-            <div className="modal-hero-image-wrap">
+            <button
+              type="button"
+              className="modal-hero-image-wrap"
+              onClick={() => setEnlargedImage(project.previewImage)}
+              aria-label={`Enlarge screenshot of ${project.title}`}
+            >
               <img
                 src={project.previewImage}
                 alt={`${project.title} Preview`}
                 className="modal-hero-img"
-                onClick={() => setEnlargedImage(project.previewImage)}
-                title="Click to enlarge screenshot"
               />
-              <div className="hero-img-overlay">
+              <span className="hero-img-overlay">
                 <span className="enlarge-hint">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="11" cy="11" r="8" />
@@ -112,8 +115,8 @@ export default function ProjectModal({ project, onClose }) {
                   </svg>
                   <span>Click to expand image</span>
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
 
             <div className="modal-hero-info">
               <div className="modal-category-badge">{project.category}</div>
@@ -302,7 +305,10 @@ export default function ProjectModal({ project, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setEnlargedImage(null)}
+            onClick={(event) => {
+              event.stopPropagation();
+              setEnlargedImage(null);
+            }}
           >
             <button
               className="lightbox-close-btn"

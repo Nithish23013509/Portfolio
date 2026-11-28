@@ -38,6 +38,7 @@
   
   --container-width: 1140px;
   --section-padding-y: clamp(5rem, 8.5vh, 7.5rem);
+  --section-header-gap: clamp(1.5rem, 3vw, 2.5rem);
   --section-padding-x: clamp(1.5rem, 5vw, 3.5rem);
   
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -50,6 +51,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
 }
@@ -163,7 +165,7 @@ a:focus-visible {
   font-size: clamp(0.92rem, 1.2vw, 1rem);
   line-height: 1.68;
   margin-top: 0;
-  margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+  margin-bottom: 0;
 }
 
 .glass-panel {
@@ -213,20 +215,12 @@ a:focus-visible {
 }
 
 @media (max-width: 768px) {
-  html {
-    scroll-padding-top: 100px;
-  }
-
-  section {
-    padding: clamp(3.5rem, 6vh, 4.5rem) 1.25rem;
-  }
-
-  .section-title {
-    margin-bottom: 2rem;
+  :root {
+    --section-padding-x: clamp(1rem, 4vw, 1.25rem);
+    --section-padding-y: clamp(3.5rem, 6vh, 4.5rem);
   }
 
   .section-kicker {
-    margin-top: -1.2rem;
     font-size: 0.95rem;
   }
 }
